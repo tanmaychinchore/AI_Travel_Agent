@@ -23,25 +23,25 @@ load_dotenv()
 # ---------------------------------------------------------------------------
 
 def get_llm(temperature: float = 0.7) -> ChatOpenAI:
-    """Return a ChatOpenAI instance configured to use the Grok (xAI) API.
+    """Return a ChatOpenAI instance configured to use the Groq API.
 
     Args:
         temperature: Sampling temperature (0.0–1.0). Default 0.7.
 
     Returns:
-        A ChatOpenAI object pointing at the xAI endpoint.
+        A ChatOpenAI object pointing at the Groq endpoint.
     """
-    api_key = os.getenv("GROK_API_KEY", "")
+    api_key = os.getenv("GROQ_API_KEY", "")
     if not api_key or api_key == "placeholder":
         raise ValueError(
-            "GROK_API_KEY is not set. Please add a valid key to your .env file.\n"
-            "Get one free at https://console.x.ai/"
+            "GROQ_API_KEY is not set. Please add a valid key to your .env file.\n"
+            "Get one free at https://console.groq.com/"
         )
 
     return ChatOpenAI(
         openai_api_key=api_key,
-        openai_api_base="https://api.x.ai/v1",
-        model_name="grok-beta",
+        openai_api_base="https://api.groq.com/openai/v1",
+        model_name="llama-3.3-70b-versatile",
         temperature=temperature,
     )
 
